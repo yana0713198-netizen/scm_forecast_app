@@ -5,6 +5,13 @@
 **ARIMA モデルによる需要予測**と、**最新のサプライチェーン関連ニュース**を組み合わせ、  
 SCM マネージャー向けの簡潔なコメントを生成する Web アプリです。  
 
+
+## スクリーンショット
+以下はブラウザで実行した画面例です。
+![SCM Forecast Screenshot](static/screenshot.png)
+
+
+
 ## 🛠️ 技術スタック
 - Python (Flask)
 - Pandas / Statsmodels (ARIMA 予測)
