@@ -1,0 +1,6 @@
+flask
+pandas
+matplotlib
+statsmodels
+openai
+requests

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>SCM Demand Forecast</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f5f5f5; }
+        #chatbox { width: 60%; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+        .msg { margin: 10px 0; }
+        .user { text-align: right; color: blue; }
+        .bot { text-align: left; color: green; }
+        img { max-width: 100%; border-radius: 5px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div id="chatbox">
+        <div class="msg bot">📊 Upload a CSV file with <b>date,demand</b> columns to forecast demand.</div>
+        <form id="uploadForm" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <button type="submit">Upload</button>
+        </form>
+        <div id="messages"></div>
+    </div>
+
+    <script>
+        document.getElementById("uploadForm").onsubmit = async (e) => {
+            e.preventDefault();
+            let formData = new FormData(e.target);
+            let res = await fetch("/upload", { method:"POST", body: formData });
+            let data = await res.json();
+
+            let msgBox = document.getElementById("messages");
+            msgBox.innerHTML = `
+                <div class="msg user">CSV uploaded ✅</div>
+                <div class="msg bot"><img src="${data.image}" /></div>
+                <div class="msg bot">${data.comment}</div>
+            `;
+        };
+    </script>
+</body>
+</html>
